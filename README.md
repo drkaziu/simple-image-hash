@@ -4,7 +4,11 @@ A macOS-ready Python utility for hashing images and saving them with a determini
 
 ## Overview
 
-This project computes a hash from the raw bytes of an image file and saves a copy using that hash as the filename. It is designed for macOS and is intended to be used via the provided Bash launcher.
+I created this program because I wanted a consistent image name generator for my blog posts. It computes a hash from the raw bytes of an image file and saves a copy using that hash as the filename.
+
+This project is designed for macOS and is intended to be used via the provided Bash launcher.
+
+This repository was created with help from AI agents / chatbots to speed development and improve documentation.
 
 ### Key benefits
 
@@ -13,6 +17,12 @@ This project computes a hash from the raw bytes of an image file and saves a cop
 - Generate short, readable filenames from image content
 
 > Note: This tool hashes file bytes only. It does not perform image normalization, metadata stripping, or perceptual comparison.
+
+## What is hashing?
+
+Hashing is a way to convert data into a fixed-length string of characters. For this project, the raw bytes of the image file are fed into a cryptographic hash function (SHA-256 by default), which produces a unique digest for that file content. If the image contents change, the hash changes too, but if only the filename changes, the hash stays the same.
+
+Good hash functions are designed to be fast, deterministic, and difficult to reverse. That makes them useful for content-based filenames, integrity checks, and duplicate detection.
 
 ## Requirements
 
@@ -52,7 +62,7 @@ Then enter:
 - `Enter image path:` for the source image file
 - `Enter destination directory:` for the save location
 
-The script accepts quoted input, for example:
+The script accepts quoted input and `~` expansion, for example:
 - `"/Users/melon/Desktop/image.png"`
 - `'~/Desktop/output'`
 

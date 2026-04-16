@@ -42,6 +42,13 @@ def parse_group_format(value):
     return group_sizes
 
 
+def normalize_path_input(value: str) -> str:
+    value = value.strip()
+    if (value.startswith('"') and value.endswith('"')) or (value.startswith("'") and value.endswith("'")):
+        value = value[1:-1]
+    return value.strip()
+
+
 def format_short_digest(digest: str, group_sizes):
     total_length = sum(group_sizes)
     if total_length > len(digest):
@@ -88,11 +95,23 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def normalize_path(path: Path) -> Path:
+    return path.expanduser()
+
+
 def prompt_for_paths(image: Optional[Path], output_dir: Optional[Path]) -> Tuple[Path, Path]:
     if image is None:
-        image = Path(input("Enter image path: ").strip()).expanduser()
+        raw_image = input("Enter image path: ")
+        image = Path(normalize_path_input(raw_image)).expanduser()
+    else:
+        image = normalize_path(image)
+
     if output_dir is None:
-        output_dir = Path(input("Enter destination directory: ").strip()).expanduser()
+        raw_output = input("Enter destination directory: ")
+        output_dir = Path(normalize_path_input(raw_output)).expanduser()
+    else:
+        output_dir = normalize_path(output_dir)
+
     return image, output_dir
 
 
@@ -104,7 +123,7 @@ def main() -> None:
         digest = format_short_digest(digest, args.group_format)
         output_path = save_image_with_hash_name(image_path, output_dir, digest)
         print(output_path)
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, ValueError, OSError) as exc:
         print(f"Error: {exc}")
         raise SystemExit(1)
 
