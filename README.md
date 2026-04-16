@@ -15,13 +15,18 @@ This is useful for:
 
 ## Usage
 
-Print only the hash digest:
+If you run the script without arguments, it prompts for both paths and asks whether to use a short grouped hash filename:
 
 ```bash
-python3 hash_image.py path/to/image.jpg
+python3 hash_image.py
 ```
 
-Save the image using the hash as a filename in a destination directory:
+Then enter:
+- `Enter image path:` for the source image file
+- `Enter destination directory:` for the save location
+- `Use short grouped hash filename? [y/N]:` to choose short or full hash
+
+Save the image using the hash as a filename in a destination directory directly:
 
 ```bash
 python3 hash_image.py path/to/image.jpg /path/to/destination/
@@ -34,6 +39,22 @@ The image will be saved as `/path/to/destination/<hash>.jpg`.
 ```bash
 python3 hash_image.py path/to/image.png /path/to/destination/ --algorithm sha512
 ```
+
+### Use a short grouped hash
+
+```bash
+python3 hash_image.py path/to/image.jpg /path/to/destination/ --short
+```
+
+This saves the file as `/path/to/destination/aaaa-bbbb-cccc.jpg` using the first 12 characters of the computed digest.
+
+### Customize the short group format
+
+```bash
+python3 hash_image.py path/to/image.jpg /path/to/destination/ --group-format 4-4-4
+```
+
+You can replace `4-4-4` with any hyphen-separated positive integer groups, such as `6-6`.
 
 ## Output
 
