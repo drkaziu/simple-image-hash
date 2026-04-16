@@ -31,7 +31,35 @@ Save the image using the default grouped hash filename in a destination director
 python3 hash_image.py path/to/image.jpg /path/to/destination/
 ```
 
+Or use the provided shell wrapper:
+
+```bash
+./run_hash_image.sh path/to/image.jpg /path/to/destination/
+```
+
 The image will be saved as `/path/to/destination/<hash>.jpg`.
+
+## macOS and Windows (Git Bash / WSL)
+
+This repo includes `run_hash_image.sh`, which works on macOS and on Windows when using Git Bash, WSL, or another Bash-compatible shell.
+
+On macOS:
+
+```bash
+./run_hash_image.sh /Users/melon/Desktop/image.png /Users/melon/Desktop/output
+```
+
+On Windows Git Bash:
+
+```bash
+./run_hash_image.sh /c/Users/melon/Desktop/image.png /c/Users/melon/Desktop/output
+```
+
+If `run_hash_image.sh` is not executable, run it with `bash`:
+
+```bash
+bash run_hash_image.sh path/to/image.jpg /path/to/destination/
+```
 
 ### Specify a different algorithm
 
