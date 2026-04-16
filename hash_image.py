@@ -74,15 +74,10 @@ def parse_args() -> argparse.Namespace:
         help="Hash algorithm to use (default: sha256)",
     )
     parser.add_argument(
-        "--short",
-        action="store_true",
-        help="Use a shortened grouped hash format instead of the full digest",
-    )
-    parser.add_argument(
         "--group-format",
-        default=None,
+        default="4-4-4-4",
         type=parse_group_format,
-        help="Grouping format for short hash output, e.g. 4-4-4",
+        help="Grouping format for short hash output. Default is 4-4-4-4.",
     )
     parser.add_argument(
         "output_dir",
@@ -101,27 +96,12 @@ def prompt_for_paths(image: Optional[Path], output_dir: Optional[Path]) -> Tuple
     return image, output_dir
 
 
-def prompt_for_short_hash(args: argparse.Namespace):
-    if args.group_format is not None:
-        return args.group_format
-    if args.short:
-        return (4, 4, 4)
-
-    answer = input("Use short grouped hash filename? [y/N]: ").strip().lower()
-    if answer in ("y", "yes"):
-        group_input = input("Enter group format (default 4-4-4): ").strip()
-        return parse_group_format(group_input) if group_input else (4, 4, 4)
-    return None
-
-
 def main() -> None:
     args = parse_args()
     try:
         image_path, output_dir = prompt_for_paths(args.image, args.output_dir)
         digest = compute_image_hash(image_path, args.algorithm)
-        short_format = prompt_for_short_hash(args)
-        if short_format is not None:
-            digest = format_short_digest(digest, short_format)
+        digest = format_short_digest(digest, args.group_format)
         output_path = save_image_with_hash_name(image_path, output_dir, digest)
         print(output_path)
     except FileNotFoundError as exc:

@@ -15,7 +15,7 @@ This is useful for:
 
 ## Usage
 
-If you run the script without arguments, it prompts for both paths and asks whether to use a short grouped hash filename:
+If you run the script without arguments, it prompts only for the source and destination paths. The saved filename defaults to the short grouped hash format `4-4-4-4`.
 
 ```bash
 python3 hash_image.py
@@ -24,9 +24,8 @@ python3 hash_image.py
 Then enter:
 - `Enter image path:` for the source image file
 - `Enter destination directory:` for the save location
-- `Use short grouped hash filename? [y/N]:` to choose short or full hash
 
-Save the image using the hash as a filename in a destination directory directly:
+Save the image using the default grouped hash filename in a destination directory directly:
 
 ```bash
 python3 hash_image.py path/to/image.jpg /path/to/destination/
@@ -40,28 +39,32 @@ The image will be saved as `/path/to/destination/<hash>.jpg`.
 python3 hash_image.py path/to/image.png /path/to/destination/ --algorithm sha512
 ```
 
-### Use a short grouped hash
+### Default grouped hash filename
+
+By default, the script saves the image using the first 16 characters of the computed hash in a `4-4-4-4` grouped format.
+
+For example:
 
 ```bash
-python3 hash_image.py path/to/image.jpg /path/to/destination/ --short
+python3 hash_image.py path/to/image.jpg /path/to/destination/
 ```
 
-This saves the file as `/path/to/destination/aaaa-bbbb-cccc.jpg` using the first 12 characters of the computed digest.
+The image will be saved as `/path/to/destination/aaaa-bbbb-cccc-dddd.jpg`.
 
-### Customize the short group format
+### Customize the grouped hash format
 
 ```bash
-python3 hash_image.py path/to/image.jpg /path/to/destination/ --group-format 4-4-4
+python3 hash_image.py path/to/image.jpg /path/to/destination/ --group-format 4-4-4-4
 ```
 
-You can replace `4-4-4` with any hyphen-separated positive integer groups, such as `6-6`.
+You can replace `4-4-4-4` with any hyphen-separated positive integer groups, such as `6-6` or `8-8-8`.
 
 ## Output
 
-The script prints the hash digest to standard output, for example:
+The script prints the path to the saved image file, for example:
 
 ```text
-3c8ea8f5f7f3a5d25596432b5b9de589f5d1ff943befcd5f3a4a0f65159797f0
+/path/to/destination/3dfd-08be-affc-e7f3.png
 ```
 
 ## Requirements
