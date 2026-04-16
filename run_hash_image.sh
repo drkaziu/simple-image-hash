@@ -10,5 +10,6 @@ else
   exit 1
 fi
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-exec "$PY" "$SCRIPT_DIR/hash_image.py" "$@"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd -P)"
+"$PY" "$SCRIPT_DIR/hash_image.py" "$@"
+exit $?

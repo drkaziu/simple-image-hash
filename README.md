@@ -1,102 +1,106 @@
 # Image Hash
 
-A simple Python script to compute a hash for an image file based on the image file contents, not its file name.
+A macOS-ready Python utility for hashing images and saving them with a deterministic filename derived from image contents.
 
-## Concept
+## Overview
 
-This script reads the raw bytes of an image file and computes a cryptographic hash (SHA-256 by default). The hash is derived from the image data itself, so if the file name changes but the contents remain the same, the hash stays identical.
+This project computes a hash from the raw bytes of an image file and saves a copy using that hash as the filename. It is designed for macOS and is intended to be used via the provided Bash launcher.
 
-This is useful for:
-- detecting duplicate images
-- verifying image integrity
-- comparing images by file content rather than by name
+### Key benefits
 
-> Note: This script hashes the binary contents of the image file. It does not inspect the visual pixels or normalize metadata. Two differently encoded images with the same visible content may still produce different hashes.
+- Detect duplicate images regardless of filename
+- Preserve identity through file renames
+- Generate short, readable filenames from image content
+
+> Note: This tool hashes file bytes only. It does not perform image normalization, metadata stripping, or perceptual comparison.
+
+## Requirements
+
+- macOS
+- Python 3.6 or newer
+- Bash shell (default on macOS)
+
+## Installation
+
+Clone or copy the repository to your Mac, then make the launcher executable:
+
+```bash
+chmod +x run_hash_image.sh
+```
 
 ## Usage
 
-If you run the script without arguments, it prompts only for the source and destination paths. The saved filename defaults to the short grouped hash format `4-4-4-4`.
+### Run via macOS launcher
+
+Use the provided launcher command on macOS:
 
 ```bash
-python3 hash_image.py
+./run_hash_image.sh path/to/image.jpg /path/to/destination/
+```
+
+If you launch this from Terminal, the shell will exit when the command completes. If your terminal shows messages like `Saving session...` or `Process completed`, that means the shell session has ended normally.
+
+### Interactive mode
+
+Run without arguments to enter the source and destination paths interactively:
+
+```bash
+./run_hash_image.sh
 ```
 
 Then enter:
 - `Enter image path:` for the source image file
 - `Enter destination directory:` for the save location
 
-Save the image using the default grouped hash filename in a destination directory directly:
+The script accepts quoted input, for example:
+- `"/Users/melon/Desktop/image.png"`
+- `'~/Desktop/output'`
 
-```bash
-python3 hash_image.py path/to/image.jpg /path/to/destination/
-```
+### Supported file types
 
-Or use the provided shell wrapper:
+This tool hashes raw bytes, so it can process any file type. Typical image formats include:
+- JPEG / JPG
+- PNG
+- GIF
+- BMP
+- TIFF
+- WebP
+- HEIC
 
-```bash
-./run_hash_image.sh path/to/image.jpg /path/to/destination/
-```
+The output copy preserves the original file extension.
 
-The image will be saved as `/path/to/destination/<hash>.jpg`.
+### Default filename format
 
-## macOS and Windows (Git Bash / WSL)
+By default, the saved image filename uses the first 16 characters of the computed hash in `4-4-4-4` grouped form.
 
-This repo includes `run_hash_image.sh`, which works on macOS and on Windows when using Git Bash, WSL, or another Bash-compatible shell.
-
-On macOS:
-
-```bash
-./run_hash_image.sh /Users/melon/Desktop/image.png /Users/melon/Desktop/output
-```
-
-On Windows Git Bash:
-
-```bash
-./run_hash_image.sh /c/Users/melon/Desktop/image.png /c/Users/melon/Desktop/output
-```
-
-If `run_hash_image.sh` is not executable, run it with `bash`:
-
-```bash
-bash run_hash_image.sh path/to/image.jpg /path/to/destination/
-```
-
-### Specify a different algorithm
-
-```bash
-python3 hash_image.py path/to/image.png /path/to/destination/ --algorithm sha512
-```
-
-### Default grouped hash filename
-
-By default, the script saves the image using the first 16 characters of the computed hash in a `4-4-4-4` grouped format.
-
-For example:
-
-```bash
-python3 hash_image.py path/to/image.jpg /path/to/destination/
-```
-
-The image will be saved as `/path/to/destination/aaaa-bbbb-cccc-dddd.jpg`.
-
-### Customize the grouped hash format
-
-```bash
-python3 hash_image.py path/to/image.jpg /path/to/destination/ --group-format 4-4-4-4
-```
-
-You can replace `4-4-4-4` with any hyphen-separated positive integer groups, such as `6-6` or `8-8-8`.
-
-## Output
-
-The script prints the path to the saved image file, for example:
+Example output:
 
 ```text
 /path/to/destination/3dfd-08be-affc-e7f3.png
 ```
 
-## Requirements
+### Specify a different hash algorithm
 
-- Python 3.6+
+```bash
+./run_hash_image.sh path/to/image.png /path/to/destination/ --algorithm sha512
+```
 
-No external libraries are required.
+### Customize the grouped hash format
+
+```bash
+./run_hash_image.sh path/to/image.jpg /path/to/destination/ --group-format 4-4-4-4
+```
+
+Use any hyphen-separated positive integer groups, such as `6-6` or `8-8-8`.
+
+## Files in this repository
+
+- `hash_image.py` — Python image hashing utility
+- `run_hash_image.sh` — macOS Bash launcher wrapper
+- `README.md` — project documentation
+- `LICENSE` — MIT license
+- `.gitignore` — Python/macOS ignore rules
+
+## License
+
+This project is licensed under the MIT License.
